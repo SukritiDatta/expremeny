@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultra Pro To-Do List</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #89f7fe, #66a6ff);
+            transition: background 0.3s;
+        }
+
+        body.dark {
+            background: #1e1e1e;
+            color: white;
+        }
+
+        .container {
+            background: white;
+            margin-top: 50px;
+            padding: 25px;
+            width: 380px;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark .container {
+            background: #2c2c2c;
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        form {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        input,
+        input[type=date] {
+            flex: 1;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #2196F3;
+            outline: none;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .addBtn {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .addBtn:hover {
+            background: #45a049;
+        }
+
+        .edit {
+            background: #2196F3;
+            color: white;
+            margin-left: 4px;
+        }
+
+        .edit:hover {
+            background: #1e88e5;
+        }
+
+        .delete {
+            background: #f44336;
+            color: white;
+            margin-left: 4px;
+        }
+
+        .delete:hover {
+            background: #e53935;
+        }
+
+        .darkModeBtn {
+            background: #555;
+            color: white;
+            margin-bottom: 10px;
+            width: 100%;
+            box-shadow: 0 0 8px #fff;
+            transition: 0.3s;
+        }
+
+        .darkModeBtn:hover {
+            box-shadow: 0 0 15px #ffd700;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px;
+            margin-bottom: 6px;
+            background: #f5f5f5;
+            border-radius: 6px;
+            transition: 0.3s, transform 0.3s;
+            opacity: 0;
+        }
+
+        body.dark li {
+            background: #3a3a3a;
+        }
+
+        li.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        li.hide {
+            opacity: 0;
+            transform: translateX(100%);
+        }
+
+        .task {
+            flex: 1;
+            margin-left: 6px;
+            transition: color 0.3s;
+            text-align: left;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .counter {
+            text-align: right;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #555;
+            transition: color 0.3s;
+        }
+
+        body.dark .counter {
+            color: #ccc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>🌟 Ultra Pro To-Do List</h2>
+
+        <button class="darkModeBtn">Toggle Dark Mode</button>
+
+        <form id="taskForm">
+            <input id="taskInput" placeholder="Add a task..." required>
+            <input type="date" id="dueDate">
+            <button class="addBtn">Add</button>
+        </form>
+
+        <div class="counter" id="taskCounter">Tasks: 0</div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script src="style.js"></script>
+</body>
+
+</html>
